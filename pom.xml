@@ -11,7 +11,7 @@
     <artifactId>helix-alm-test-management</artifactId>
     <version>${revision}${changelist}</version>
     <packaging>hpi</packaging>
-    <name>Helix ALM Test Management</name>
+    <name>Perforce ALM Jenkins Plugin</name>
     <url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
     <licenses>
         <license>
@@ -100,7 +100,7 @@
         <dependency>
             <groupId>com.perforce.halm</groupId>
             <artifactId>reporting-tool</artifactId>
-            <version>1.1.10</version>
+            <version>1.1.11</version>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
