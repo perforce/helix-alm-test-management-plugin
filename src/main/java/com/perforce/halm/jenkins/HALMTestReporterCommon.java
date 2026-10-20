@@ -67,6 +67,7 @@ import hudson.util.FormValidation;
 import hudson.util.ListBoxModel;
 import jenkins.model.Jenkins;
 import jenkins.security.MasterToSlaveCallable;
+import org.apache.commons.lang.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.FileNotFoundException;
@@ -86,7 +87,7 @@ public class HALMTestReporterCommon {
 
     private final static Logger logger = Logger.getLogger(HALMTestReporterCommon.class.getName());
 
-    private final static String ERR_MESSAGE_MISSING_CONNECTION = "The selected Perforce ALM connection no longer exists. Select a different connection.";
+    private final static String ERR_MESSAGE_MISSING_CONNECTION = "The selected Helix ALM connection no longer exists. Select a different connection.";
 
     /**
      * Converts the exception into a stack trace we can log.
@@ -141,7 +142,7 @@ public class HALMTestReporterCommon {
      */
     public FormValidation doHalmConnectionIDValidation(final String value) {
         if (value == null || value.isEmpty()) {
-            return FormValidation.error("You must select a Perforce ALM connection.");
+            return FormValidation.error("You must select a Helix ALM connection.");
         }
         try {
             HALMConnection connection = HALMGlobalConfig.get().getConnectionByNameOrID(value);
@@ -150,18 +151,18 @@ public class HALMTestReporterCommon {
                 CertificateStatus certs = c.getServerCertStatus().getStatus();
                 if (certs == CertificateStatus.INVALID || certs == CertificateStatus.INVALID_DOWNLOADABLE) {
                     // Here, we throw an error back if the certs are invalid or untrusted
-                    return FormValidation.error("The SSL certificates for the selected Perforce ALM connection are either " +
-                            "invalid or untrusted. Check the Perforce ALM connection settings for more information.");
+                    return FormValidation.error("The SSL certificates for the selected Helix ALM connection are either " +
+                            "invalid or untrusted. Check the Helix ALM connection settings for more information.");
                 }
                 if (c.getProjects().getProjects().size() <= 0) {
                     return FormValidation.error("The specified user does not have permission to access any " +
-                            "Perforce ALM projects using the REST API.");
+                            "Helix ALM projects using the REST API.");
                 }
             }
             else {
-                logger.log(Level.INFO, "The selected Perforce ALM connection no longer exists. Select a " +
+                logger.log(Level.INFO, "The selected Helix ALM connection no longer exists. Select a " +
                         "different connection.");
-                return FormValidation.error("The selected Perforce ALM connection no longer exists. Select a " +
+                return FormValidation.error("The selected Helix ALM connection no longer exists. Select a " +
                         "different connection.");
             }
         }
@@ -181,14 +182,14 @@ public class HALMTestReporterCommon {
     }
 
     /**
-     * Checks if a Perforce ALM project has been selected. Should not be able to
+     * Checks if a Helix ALM project has been selected. Should not be able to
      * select a project that does not exist.
      *
      * @return FormValidation.error if the project is somehow empty, OK otherwise
      */
     public FormValidation doProjectIDValidation(final String value) {
         if (value == null || value.isEmpty()) {
-            return FormValidation.error("You must select a Perforce ALM project.");
+            return FormValidation.error("You must select a Helix ALM project.");
         }
         return FormValidation.ok();
     }
@@ -201,7 +202,7 @@ public class HALMTestReporterCommon {
      */
     public FormValidation doAutomationSuiteIDValidation(final String value) {
         if (value == null || value.isEmpty()) {
-            return FormValidation.error("You must select a Perforce ALM automation suite.");
+            return FormValidation.error("You must select a Helix ALM automation suite.");
         }
         return FormValidation.ok();
     }
@@ -290,7 +291,7 @@ public class HALMTestReporterCommon {
                     }
                 }
                 if (autoSuites.isEmpty()) {
-                    logger.log(Level.WARNING, "The Perforce ALM project does not contain any automation suites.");
+                    logger.log(Level.WARNING, "The Helix ALM project does not contain any automation suites.");
                 }
                 // Signal that we do not need to populate the cache
                 cleared[clearIndexes.SUITES.ordinal()] = false;
@@ -361,7 +362,7 @@ public class HALMTestReporterCommon {
                     }
                 }
                 if (menuItems.isEmpty()) {
-                    logger.log(Level.INFO, "The Perforce ALM project does not contain any test run sets.");
+                    logger.log(Level.INFO, "The Helix ALM project does not contain any test run sets.");
                 }
                 // Signal we no longer need to populate the cache.
                 cleared[clearIndexes.RUNSETS.ordinal()] = false;
@@ -393,9 +394,9 @@ public class HALMTestReporterCommon {
     }
 
     /**
-     * Retrieves the credentials based on the Perforce ALM connection
+     * Retrieves the credentials based on the Helix ALM connection
      *
-     * @param connection Perforce ALM connection
+     * @param connection Helix ALM connection
      * @return Jenkins Credentials, or null if no credentials could be found.
      */
     public static StandardCredentials getCredentialsFromConnection(@NotNull HALMConnection connection) {
@@ -487,7 +488,7 @@ public class HALMTestReporterCommon {
      *
      * @param name - The name of the automation suite returned from the REST API.
      * @param connID - the connection ID
-     * @param projID - the Perforce ALM project ID
+     * @param projID - the Helix ALM project ID
      * @return the suite's ID from cache.
      */
     public String getIDOfAutomationSuite(String name, String connID, String projID) {
@@ -517,7 +518,7 @@ public class HALMTestReporterCommon {
      *
      * @param name - The name of the automation suite returned from the REST API.
      * @param connID - the connection ID
-     * @param projID - the Perforce ALM project ID
+     * @param projID - the Helix ALM project ID
      * @return the suite's ID from cache.
      */
     public String getIDOfTestRunSet(String name, String connID, String projID) {
@@ -552,7 +553,7 @@ public class HALMTestReporterCommon {
     }
 
     /**
-     * Common function to submit test results to Perforce ALM.
+     * Common function to submit test results to Helix ALM.
      *
      * @param run - The Jenkins build that called this function.
      * @param workspace - The workspace generated by the build. If null,
@@ -616,7 +617,7 @@ public class HALMTestReporterCommon {
                 throw new RuntimeException(authInfoResult.getErrorMessage());
             }
             else {
-                listener.getLogger().println("Submitting build files to Perforce ALM...");
+                listener.getLogger().println("Submitting build files to Helix ALM...");
                 String buildResponse = workspace.act(new SubmitWithRemoteFiles(
                     reportObj,
                     Integer.toString(buildNumber),
@@ -725,10 +726,7 @@ public class HALMTestReporterCommon {
             props.add(new NameValuePair("os.type", p == null ? "" : determineOS(p)));
             for (String name : envVars) {
                 if (!env.get(name, "").isEmpty()) {
-                    String lowerName = name.toLowerCase().replace("_", " ");
-                    String displayName = lowerName.isEmpty() 
-                        ? lowerName 
-                        : Character.toTitleCase(lowerName.charAt(0));
+                    String displayName = StringUtils.capitalize(name.toLowerCase().replace("_", " "));
                     props.add(new NameValuePair(displayName, env.get(name, "")));
                 }
             }
