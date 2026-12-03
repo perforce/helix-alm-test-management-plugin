@@ -44,8 +44,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
         <f:textbox />
     </f:entry>
     <f:entry title="${%REST API address}" field="halmAPIAddress">
-        <f:textbox placeholder="https://HelixALM.api.example.com:8443"
-                   checkUrl="'descriptorByName/HALMConnection/checkAddress?value='+escape(this.value)"/>
+        <f:textbox placeholder="https://PerforceALM.api.example.com:8443"
+                   checkUrl="descriptorByName/HALMConnection/checkAddress" checkDependsOn=""/>
     </f:entry>
     <span style="float: left; padding-right: 15px;">
         <f:entry title="${%Authentication type}" field="credentialTypeValue" style="float: left; padding-left: 15px">

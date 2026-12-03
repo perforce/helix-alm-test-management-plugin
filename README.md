@@ -1,20 +1,20 @@
 [![Support](https://img.shields.io/badge/Support-Official-green.svg)](mailto:support@perforce.com)
 
-# Helix ALM Test Management
+# Perforce ALM Jenkins Plugin
 
 ## Overview
-Publishes test results to Helix ALM Test Case Management. See the [Helix ALM help](https://help.perforce.com/alm/help.php?product=helixalm&type=web&topic=JenkinsPlugin) for information about configuring and using the plugin.
+Publishes test results to Perforce ALM (formerly Helix ALM) Test Case Management. See the [Perforce ALM help](https://help.perforce.com/alm/help.php?product=helixalm&type=web&topic=JenkinsPlugin) for information about configuring and using the plugin.
 
-[Learn more](https://www.perforce.com/products/helix-alm) about Helix ALM.
+[Learn more](https://www.perforce.com/products/helix-alm) about Perforce ALM.
 
 Maintained by [Perforce Software](https://www.perforce.com/).
 
 [MIT License](LICENSE.md)
 
 ## Features
-The Helix ALM Test Management plugin parses automated test results and publishes them to Helix ALM using the Helix ALM REST API.
+The Perforce ALM Jenkins Plugin parses automated test results and publishes them to Perforce ALM using the Perforce ALM REST API.
 
-Use this plugin with Helix ALM to associate automated test results with test cases, which provides traceability between requirements, test cases, test results, and any related issues.
+Use this plugin with Perforce ALM to associate automated test results with test cases, which provides traceability between requirements, test cases, test results, and any related issues.
 
 The plugin supports the following report formats:
 * JUnit XML
@@ -22,12 +22,12 @@ The plugin supports the following report formats:
 
 ## Requirements
 * [Latest stable](https://www.jenkins.io/download/) Jenkins version. Must be 2.387.3 or later.
-* [Helix ALM 2022.2 Server](https://www.perforce.com/downloads/helix-alm) or later
-* [Helix ALM REST API 2022.2](https://www.perforce.com/downloads/helix-alm) or later. Installed with the Helix ALM Server.
+* [Perforce/Helix ALM 2022.2 Server](https://www.perforce.com/downloads/helix-alm) or later
+* [Perforce/Helix ALM REST API 2022.2](https://www.perforce.com/downloads/helix-alm) or later. Installed with the Perforce ALM Server.
 
 ## Documentation
 
-See the [Helix ALM help](https://help.perforce.com/alm/help.php?product=helixalm&type=web&topic=JenkinsPlugin) for information about configuring and using the plugin.
+See the [Perforce ALM help](https://help.perforce.com/alm/help.php?product=helixalm&type=web&topic=JenkinsPlugin) for information about configuring and using the plugin.
 
 ## Support
 This project is maintained by Perforce Engineering and fully supported. Pull requests will be managed by Perforce's 

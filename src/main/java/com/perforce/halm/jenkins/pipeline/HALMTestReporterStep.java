@@ -232,7 +232,7 @@ public class HALMTestReporterStep extends Step implements IHALMTestReporterTask 
         @Override
         @NonNull
         public String getDisplayName() {
-            return "Helix ALM Test Results Reporter";
+            return "Perforce ALM Test Results Reporter";
         }
 
         @Override

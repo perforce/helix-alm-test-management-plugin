@@ -28,7 +28,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
         xmlns:f="/lib/form"
 >
 
-    <f:section title="${%Helix ALM Connection Configuration}">
+    <f:section title="${%Perforce ALM Connection Configuration}">
         <f:entry title="${%REST API servers}" field="connections">
             <f:repeatableHeteroProperty
                     hasHeader="true"

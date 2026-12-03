@@ -68,7 +68,7 @@ public class HALMTestReporterObject {
     }
 
     /**
-     * Gets the selected Helix ALM connection ID, or throws an exception
+     * Gets the selected Perforce ALM connection ID, or throws an exception
      * if no selection is made.
      *
      * @return - the connectionID assigned to this object.
@@ -76,7 +76,7 @@ public class HALMTestReporterObject {
      */
     public String getHalmConnectionID() throws NullPointerException {
         if (this.halmConnectionID == null || this.halmConnectionID.isEmpty()) {
-            throw new NullPointerException("You must select a Helix ALM connection.");
+            throw new NullPointerException("You must select a Perforce ALM connection.");
         }
         return this.halmConnectionID;
     }
@@ -86,7 +86,7 @@ public class HALMTestReporterObject {
     }
 
     /**
-     * Gets the selected Helix ALM project ID, or throws an exception
+     * Gets the selected Perforce ALM project ID, or throws an exception
      * if no selection is made.
      *
      * @return - the projectID assigned to this object.
@@ -94,7 +94,7 @@ public class HALMTestReporterObject {
      */
     public String getProjectID() throws Exception {
         if (this.projectID == null || this.projectID.isEmpty()) {
-            throw new Exception("You must select a Helix ALM project.");
+            throw new Exception("You must select a Perforce ALM project.");
         }
         return this.projectID;
     }

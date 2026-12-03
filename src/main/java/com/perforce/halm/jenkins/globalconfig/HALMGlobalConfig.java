@@ -43,7 +43,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Helix ALM Global Configuration
+ * Perforce ALM Global Configuration
  */
 @Extension
 public class HALMGlobalConfig extends GlobalConfiguration {
@@ -131,7 +131,7 @@ public class HALMGlobalConfig extends GlobalConfiguration {
     }
 
     /**
-     * Validates a single Helix ALM connection.
+     * Validates a single Perforce ALM connection.
      *
      * @param jConnection Connection to validate
      * @param formPath Root form path to use for ForExceptions
@@ -144,7 +144,7 @@ public class HALMGlobalConfig extends GlobalConfiguration {
 
         String connectionName = jConnection.getString(CONNECTION_NAME);
         if (encounteredNames.contains(connectionName)) {
-            throw new FormException("The Helix ALM connection name must be unique.", formPath + CONNECTION_NAME);
+            throw new FormException("The Perforce ALM connection name must be unique.", formPath + CONNECTION_NAME);
         }
         encounteredNames.add(connectionName);
     }
@@ -157,16 +157,16 @@ public class HALMGlobalConfig extends GlobalConfiguration {
      */
     private static void validateRequiredProperties(JSONObject jObj, String formPath) throws FormException {
         if (StringUtils.isBlank(jObj.getString(CONNECTION_NAME))) {
-            throw new FormException("The Helix ALM connection name cannot be empty.", formPath + CONNECTION_NAME);
+            throw new FormException("The Perforce ALM connection name cannot be empty.", formPath + CONNECTION_NAME);
         }
 
         String apiAddress = jObj.getString(API_ADDRESS);
         if (StringUtils.isBlank(apiAddress) || (!apiAddress.startsWith("http://") && !apiAddress.startsWith("https://"))) {
-            throw new FormException("The Helix ALM REST API address must start with http:// or https://.", formPath + API_ADDRESS);
+            throw new FormException("The Perforce ALM REST API address must start with http:// or https://.", formPath + API_ADDRESS);
         }
 
         if (StringUtils.isBlank(jObj.getString(CREDENTIALS_ID))) {
-            throw new FormException("The Helix ALM connection credentials must be selected.", formPath + CREDENTIALS_ID);
+            throw new FormException("The Perforce ALM connection credentials must be selected.", formPath + CREDENTIALS_ID);
         }
     }
 
