@@ -56,8 +56,6 @@ import hudson.util.ListBoxModel;
 import hudson.util.XStream2;
 import jenkins.model.Jenkins;
 import okhttp3.HttpUrl;
-import org.apache.commons.lang.ArrayUtils;
-import org.apache.commons.lang.StringUtils;
 import org.kohsuke.stapler.AncestorInPath;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
@@ -79,9 +77,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import static com.perforce.halm.jenkins.HALMTestReporterCommon.getExceptionForLogging;
+import hudson.Util;
 
 /**
- * Global setting that defines a single Helix ALM REST API connection
+ * Global setting that defines a single Perforce ALM REST API connection
  */
 @SuppressWarnings("FieldMayBeFinal")
 public class HALMConnection extends AbstractDescribableImpl<HALMConnection> implements Serializable {
@@ -99,12 +98,12 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
     private String connectionName;
 
     /**
-     * Helix ALM REST API address (ex: https://localhost:8443 )
+     * Perforce ALM REST API address (ex: https://localhost:8443 )
      */
     private String halmAPIAddress;
 
     /**
-     * Helix ALM REST API credentials type.
+     * Perforce ALM REST API credentials type.
      */
     private APIAuthType credentialType = APIAuthType.basic;
 
@@ -137,7 +136,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
      *
      * @param connectionUUID - Unique connection ID
      * @param connectionName - the (hopefully unique) connection name.
-     * @param halmAPIAddress - Helix ALM API REST API address
+     * @param halmAPIAddress - Perforce ALM API REST API address
      * @param credentialsID - ID of the credentials
      */
     @DataBoundConstructor
@@ -145,7 +144,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                           String connectionName,
                           String halmAPIAddress,
                           String credentialsID) {
-        if (StringUtils.isEmpty(connectionUUID)) {
+        if (Util.fixEmpty(connectionUUID) == null) {
             this.connectionUUID = UUID.randomUUID().toString();
         }
         else {
@@ -181,7 +180,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
     }
 
     /**
-     * @return Helix ALM REST API address
+     * @return Perforce ALM REST API address
      */
     @SuppressWarnings("unused") // This is used by Jenkins, but IntelliJ will flag as unused
     public String getHalmAPIAddress() {
@@ -189,7 +188,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
     }
 
     /**
-     * @param halmAPIAddress Helix ALM REST API address
+     * @param halmAPIAddress Perforce ALM REST API address
      */
     @DataBoundSetter
     public final void setHalmAPIAddress(String halmAPIAddress) {
@@ -370,7 +369,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                     }
                 }
                 catch (UnsupportedEncodingException e) {
-                    String errMessage = String.format("An error occurred when attempting to load the stored Helix ALM " +
+                    String errMessage = String.format("An error occurred when attempting to load the stored Perforce ALM " +
                         "connection certificates by connection name [%s]: %s", this.connectionName, e.getMessage());
                     logger.warning(errMessage);
                 }
@@ -401,7 +400,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                             tmpAcceptedCerts.add((String) obj);
                         }
                         else {
-                            String errMessage = String.format("Attempting to read saved Helix ALM connection information failed. " +
+                            String errMessage = String.format("Attempting to read saved Perforce ALM connection information failed. " +
                                 "Contents of the certificate storage file at %s where not as expected.", fileName);
                             logger.warning(errMessage);
                         }
@@ -411,13 +410,13 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                     loadedCerts = true;
                 }
                 else {
-                    String errMessage = String.format("Attempting to read saved Helix ALM connection information failed. " +
+                    String errMessage = String.format("Attempting to read saved Perforce ALM connection information failed. " +
                         "Contents of the certificate storage file at %s where not as expected.", fileName);
                     logger.warning(errMessage);
                 }
             }
             catch (IOException | SecurityException ex) {
-                String errMessage = String.format("An error occurred when reading saved Helix ALM connection information " +
+                String errMessage = String.format("An error occurred when reading saved Perforce ALM connection information " +
                     "from %s. %s", fileName, ex.getMessage());
                 logger.warning(errMessage);
             }
@@ -442,7 +441,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
             Files.move(srcFile.toPath(), dstFile.toPath());
         }
         catch (IOException e) {
-            String errMessage = String.format("An error occurred when attempting to move the Helix ALM connection " +
+            String errMessage = String.format("An error occurred when attempting to move the Perforce ALM connection " +
                 "certificates file from %s to %s. %s", connNameFileName, newFileName, e.getMessage());
             logger.warning(errMessage);
         }
@@ -510,7 +509,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
             String errMsg = error;
             if (error == null || error.isEmpty()) {
                 //wordsmith_ptv
-                errMsg = "An unknown error occurred while determining Helix ALM REST API authorization information.";
+                errMsg = "An unknown error occurred while determining Perforce ALM REST API authorization information.";
             }
             return errMsg;
         }
@@ -696,7 +695,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
             }
             else {
                 //wordsmith_ptv
-                authInfoResult.error = "Unsupported Helix ALM REST API authorization type selected: " + authType.toString();
+                authInfoResult.error = "Unsupported Perforce ALM REST API authorization type selected: " + authType.toString();
             }
         }
 
@@ -704,7 +703,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
     }
 
     /**
-     * Build a Helix ALM REST API 'ConnectionInfo' object based on this HALMConnection's settings.
+     * Build a Perforce ALM REST API 'ConnectionInfo' object based on this HALMConnection's settings.
      *
      * @return Various things can go wrong while building the ConnectionInfo. Check the 'IsError' on the result to ensure
      *         we successfully built a ConnectionInfo object.
@@ -730,7 +729,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
     /**
      * Does this HALMConnection reference an HTTPS server?
      *
-     * @return True if this references an HTTPS Helix ALM REST API server
+     * @return True if this references an HTTPS Perforce ALM REST API server
      */
     public boolean isHTTPSConnection() {
         return isHTTPSConnection(getHalmAPIAddress());
@@ -743,12 +742,12 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
      * @return True if this references an HTTPS server
      */
     public static boolean isHTTPSConnection(String apiURL) {
-        return StringUtils.isNotBlank(apiURL) && apiURL.startsWith("https://");
+        return Util.fixEmptyAndTrim(apiURL) != null && apiURL.startsWith("https://");
     }
 
     /**
      * This will either return the currently saved SSL Certificates or it will download new certificates that should
-     * work to connect to the configured Helix ALM REST API server.
+     * work to connect to the configured Perforce ALM REST API server.
      *
      * @return List of PEM encoded SSL certificates
      */
@@ -764,7 +763,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
             //           to force users to go back to the global configuration & click the 'test' button
             //           and this is not very intuitive.
 
-            String logMessage = String.format("Downloading new HTTPS certificates for the Helix ALM REST API connection %s - %s.",
+            String logMessage = String.format("Downloading new HTTPS certificates for the Perforce ALM REST API connection %s - %s.",
                 getConnectionName(), getHalmAPIAddress());
             logger.log(Level.INFO, logMessage);
 
@@ -782,7 +781,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                 saveAcceptedSSLCertificates();
             }
             catch (IOException e) {
-                String errMessage = String.format("Failed to save Helix ALM REST API connection [%s] SSL certificates. %s",
+                String errMessage = String.format("Failed to save Perforce ALM REST API connection [%s] SSL certificates. %s",
                     getConnectionName(), getExceptionForLogging(e));
                 logger.log(Level.INFO, errMessage);
             }
@@ -794,7 +793,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
     }
 
     /**
-     * Connect to the configured Helix ALM REST API address and attempt to download the server's SSL certificates.
+     * Connect to the configured Perforce ALM REST API address and attempt to download the server's SSL certificates.
      *
      * @return The certificate result object. Check 'isError' to see if the request was a success.
      */
@@ -803,9 +802,9 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
     }
 
     /**
-     * Connect to the specified Helix ALM REST API address and attempt to download the server's SSL certificates.
+     * Connect to the specified Perforce ALM REST API address and attempt to download the server's SSL certificates.
      *
-     * @param halmAPIAddress Helix ALM REST API address.
+     * @param halmAPIAddress Perforce ALM REST API address.
      * @param connectionName HALM Connection name in Jenkins (used for logging)
      * @param acceptSSLCertificates Is the HALM Connection supposed to 'acceptSSLCertificates'?
      * @param currentCertificates List of the current SSL Certificates.
@@ -824,7 +823,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
 
             // Log an error if we didn't actually retrieve any certificates.
             if (result.certInfo.getPemCertificates() == null || result.certInfo.getStatus() == CertificateStatus.INVALID) {
-                String errMessage = String.format("Couldn't retrieve SSL certificates for Helix ALM REST API connection %s because the certificates are %s. %s",
+                String errMessage = String.format("Couldn't retrieve SSL certificates for Perforce ALM REST API connection %s because the certificates are %s. %s",
                     connectionName,
                     result.certInfo.getStatus().toString(),
                     result.certInfo.getErrorMessage());
@@ -889,7 +888,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
         @NonNull
         @Override
         public String getDisplayName() {
-            return "Helix ALM REST API Server";
+            return "Perforce ALM REST API Server";
         }
 
         /**
@@ -970,7 +969,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
          */
         @POST
         public FormValidation doCheckConnectionName(@QueryParameter("connectionName") final String connectionName) {
-            if (StringUtils.isBlank(connectionName)) {
+            if (Util.fixEmptyAndTrim(connectionName) == null) {
                 return FormValidation.error("The connection name cannot be empty");
             }
             return FormValidation.ok();
@@ -984,7 +983,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
          */
         @POST
         public FormValidation doCheckCredentialsID(@QueryParameter("credentialsID") final String credentialsID) {
-            if (StringUtils.isBlank(credentialsID)) {
+            if (Util.fixEmptyAndTrim(credentialsID) == null) {
                 return FormValidation.error("Credentials must be selected.");
             }
             return FormValidation.ok();
@@ -1016,9 +1015,9 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
             Jenkins.get().checkPermission(Jenkins.ADMINISTER);
 
             // Initial parameter validation
-            if (StringUtils.isBlank(connectionName) ||
-                StringUtils.isBlank(halmAPIAddress) ||
-                StringUtils.isBlank(credentialsID)) {
+            if (Util.fixEmptyAndTrim(connectionName) == null ||
+                Util.fixEmptyAndTrim(halmAPIAddress) == null ||
+                Util.fixEmptyAndTrim(credentialsID) == null) {
                 return FormValidation.error("Connection name, REST API address, and Credentials cannot be empty.");
             }
 
@@ -1035,7 +1034,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                     // when .build() is called.
                     HttpUrl parsedUrl = HttpUrl.parse(halmAPIAddress);
                     if (parsedUrl == null) {
-                        return FormValidation.error("The Helix ALM REST API URL is malformed.");
+                        return FormValidation.error("The Perforce ALM REST API URL is malformed.");
                     }
                     else {
                         urlObj = parsedUrl
@@ -1150,11 +1149,11 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                 try {
                     ProjectListResponse projectListResponse = c.getProjects();
                     if (projectListResponse.isError()) {
-                        return FormValidation.error("Could not retrieve Helix ALM projects using the REST API. " + projectListResponse.getErrorMessage());
+                        return FormValidation.error("Could not retrieve Perforce ALM projects using the REST API. " + projectListResponse.getErrorMessage());
                     }
                     else if (projectListResponse.getProjects().isEmpty()) {
                         return FormValidation.error("The specified user does not have permission to " +
-                                "access any Helix ALM projects using the REST API.");
+                                "access any Perforce ALM projects using the REST API.");
                     }
                 }
                 catch (Exception e) {
@@ -1175,7 +1174,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                 // If we've made it all the way here, we have a connection.
                 return FormValidation.ok("Connection successful.");
             } catch (Exception ex) {
-                logger.warning("Unknown error while testing Helix ALM connection: " + getExceptionForLogging(ex));
+                logger.warning("Unknown error while testing Perforce ALM connection: " + getExceptionForLogging(ex));
                 return FormValidation.error("Unknown error: " + ex.getMessage());
             }
         }
@@ -1215,9 +1214,11 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                         int curVersion = Integer.parseInt(splitVersion[i]);
 
                         if (curVersion < curMinVersion) {
-                            String minVersionText = StringUtils.join(ArrayUtils.toObject(minimumVersion), ".");
-                            result = FormValidation.error(String.format("Cannot connect to the specified Helix ALM REST " +
-                                "API Server because it is an old version not supported by the Helix ALM Test Case " +
+                            String minVersionText = java.util.Arrays.stream(minimumVersion)
+                                .mapToObj(Integer::toString)
+                                .collect(java.util.stream.Collectors.joining("."));
+                            result = FormValidation.error(String.format("Cannot connect to the specified Perforce ALM REST " +
+                                "API Server because it is an old version not supported by the Perforce ALM Test Case " +
                                 "Management plugin. The REST API version must be %s or later.", minVersionText));
                         } else if (curVersion > curMinVersion) {
                             isNewer = true;
@@ -1225,7 +1226,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
                     }
                 }
             } catch (NumberFormatException ex) {
-                String errorMessage = "An error occurred when attempting to determine the Helix ALM REST API Server version. ";
+                String errorMessage = "An error occurred when attempting to determine the Perforce ALM REST API Server version. ";
                 logger.warning(errorMessage + getExceptionForLogging(ex));
                 result = FormValidation.error( errorMessage+ ex.getMessage());
             }
@@ -1245,7 +1246,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
 
             // Verify the REST API version
             if (!inVersionInfo.getRESTAPIServer().equals(".")) {
-                // We don't need to bother checking the version if we are connecting to a debug Helix ALM REST API server.
+                // We don't need to bother checking the version if we are connecting to a debug Perforce ALM REST API server.
                 // This implies we are connecting to a dev box.
                 result = compareVersions(minimumVersion, inVersionInfo.getRESTAPIServer());
             }
@@ -1254,7 +1255,7 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
         }
 
         /**
-         * Checks to see if the version information indicates we can connect to the Helix ALM Server backing the
+         * Checks to see if the version information indicates we can connect to the Perforce ALM Server backing the
          * REST API server.
          *
          * @param inVersionInfo REST API version information
@@ -1267,10 +1268,10 @@ public class HALMConnection extends AbstractDescribableImpl<HALMConnection> impl
             String serverVersion = inVersionInfo.getHALMServer();
             String[] splitServer = serverVersion.split("\\.");
             if (serverVersion.equals("<unknown>") || splitServer[0].equals(serverVersion)) {
-                // The REST API returns "<unknown>" if it cannot connect to the Helix ALM Server
+                // The REST API returns "<unknown>" if it cannot connect to the Perforce ALM Server
                 // Just in case this error message changes, we are also going to check to see if we failed to split based on '.'
-                result = FormValidation.error("Connected to the Helix ALM REST API Server, but it cannot connect to the " +
-                    "Helix ALM Server. Make sure the Helix ALM Server is running and the REST API Server is configured " +
+                result = FormValidation.error("Connected to the Perforce ALM REST API Server, but it cannot connect to the " +
+                    "Perforce ALM Server. Make sure the Perforce ALM Server is running and the REST API Server is configured " +
                     "to connect to it.");
             }
 

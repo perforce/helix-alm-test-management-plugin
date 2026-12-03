@@ -69,7 +69,7 @@ public class HALMTestReporterDescriptor extends BuildStepDescriptor<Publisher> {
     @NotNull
     @Override
     public String getDisplayName() {
-        return "Helix ALM Test Results Reporting";
+        return "Perforce ALM Test Results Reporting";
     }
 
     /**

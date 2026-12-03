@@ -23,14 +23,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout" xmlns:t="/lib/hudson" xmlns:f="/lib/form" xmlns:c="/lib/credentials">
-    <f:entry title="Helix ALM connection" field="halmConnectionID" help="/descriptor/com.perforce.halm.jenkins.HALMTestReporter/help/halmConnectionID">
-        <f:select checkUrl="'descriptorByName/HALMTestReporter/checkHalmConnectionID?value='+escape(this.value)"/>
+    <f:entry title="Perforce ALM connection" field="halmConnectionID" help="/descriptor/com.perforce.halm.jenkins.HALMTestReporter/help/halmConnectionID">
+        <f:select checkUrl="descriptorByName/HALMTestReporter/checkHalmConnectionID" checkDependsOn=""/>
     </f:entry>
     <f:entry title="Project" field="projectID" help="/descriptor/com.perforce.halm.jenkins.HALMTestReporter/help/projectID">
-        <f:select checkUrl="'descriptorByName/HALMTestReporter/checkProjectID?value='+escape(this.value)"/>
+        <f:select checkUrl="descriptorByName/HALMTestReporter/checkProjectID" checkDependsOn=""/>
     </f:entry>
     <f:entry title="Automation suite" field="automationSuiteID" help="/descriptor/com.perforce.halm.jenkins.HALMTestReporter/help/automationSuite">
-        <f:select checkUrl="'descriptorByName/HALMTestReporter/checkAutomationSuiteID?value='+escape(this.value)"/>
+        <f:select checkUrl="descriptorByName/HALMTestReporter/checkAutomationSuiteID" checkDependsOn=""/>
     </f:entry>
     <f:block>
         <f:entry title="Test report files"
