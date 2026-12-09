@@ -728,7 +728,7 @@ public class HALMTestReporterCommon {
                     String lowerName = name.toLowerCase().replace("_", " ");
                     String displayName = lowerName.isEmpty() 
                         ? lowerName 
-                        : Character.toTitleCase(lowerName.charAt(0));
+                        : String.valueOf(Character.toTitleCase(lowerName.charAt(0)));
                     props.add(new NameValuePair(displayName, env.get(name, "")));
                 }
             }
